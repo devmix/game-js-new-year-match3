@@ -1,0 +1,79 @@
+@use 'variables' as vars;
+
+.game-widget {
+  // UI elements
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: vars.$gap;
+  }
+
+  .game-btn {
+    background: linear-gradient(to bottom, #0077ff, #005bb5);
+    border: none;
+    padding: 10px 25px;
+    color: white;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #003366;
+    transition: transform 0.1s, box-shadow 0.1s;
+
+    &:hover {
+      filter: brightness(1.2);
+    }
+
+    &:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #003366;
+    }
+  }
+
+  .floating-text {
+    position: absolute;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #ffd700;
+    pointer-events: none;
+    animation: floatUp 2s ease-out forwards;
+    z-index: 10;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+
+    &.floating-text-bomb {
+      color: #ff6b6b !important;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
+    }
+
+    &.floating-text-cleanup {
+      color: #ff69b4 !important;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+    }
+
+    &.floating-text-moves {
+      color: #ffd700 !important;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
+
+    &.floating-text-reward {
+      color: #00ff00 !important;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+    }
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(0.8);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-50px) scale(1.2);
+      opacity: 0;
+    }
+  }
+}

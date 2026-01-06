@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Match3 Game - Modern Edition</title>
+  <link rel="stylesheet" href="./styles/game.scss">
+</head>
+<body>
+  <div class="container">
+    <div class="game-scene" id="gameScene">
+      <div class="game-widget collapsed">
+        <h1 class="title-glow">Match3 Game</h1>
+
+        <header>
+          <!-- Countdown and stats will be inserted here -->
+        </header>
+
+        <div class="game-play-area">
+          <div>
+            <div class="board-container">
+              <div class="board" id="board"></div>
+            </div>
+            <!-- Power-ups panel will be inserted here -->
+          </div>
+
+          <div class="side-panel">
+            <div class="gift-queue" id="giftQueue"></div>
+            <div>
+              <div class="gift-boxes" id="giftBoxes">x0</div>
+              <div class="gift-box">🎁</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="game-btn" onclick="game.startGame()">Reset</button>
+        </div>
+
+        <div class="toast" id="toast"></div>
+        <!-- Modal overlay will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

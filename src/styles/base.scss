@@ -1,0 +1,27 @@
+@use 'variables' as vars;
+
+.game-scene {
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  font-family: vars.$font-main, serif;
+  color: vars.$text-color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  border-radius: 20px;
+  padding: 2rem;
+
+  background: vars.$widget-bg;
+
+  .game-widget {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+  }
+}

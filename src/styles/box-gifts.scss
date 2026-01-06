@@ -1,0 +1,71 @@
+.game-widget {
+  // Side panel (gift box)
+  .side-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    margin-top: 8px;
+  }
+
+  .gift-queue {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .gift-boxes {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .falling-gift {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: dropToBox 1s cubic-bezier(0.5, 0, 0.8, 1) forwards;
+    z-index: 2;
+  }
+
+  @keyframes dropToBox {
+    0% {
+      top: -20px;
+      transform: rotate(0deg);
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      top: 220px;
+      transform: rotate(var(--rot));
+      opacity: 0;
+    }
+  }
+
+  .gift-box {
+    font-size: 3.5rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+    animation: boxPulse 2s infinite ease-in-out;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+  }
+
+  @keyframes boxPulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+}
